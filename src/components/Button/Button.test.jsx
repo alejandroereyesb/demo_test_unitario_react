@@ -99,4 +99,20 @@ describe("Testing a button", () => {
     expect(button.textContent).contains("+Infinity");
   });
 
+  it("Button with negative number", () => {
+    let count = 0;
+    
+    const incrementCount = (increment) => {
+      count += increment;
+      return count;
+    };
+    const { container } = render(
+      <Button increment={-20} onClickFunction={incrementCount} />
+    );
+    const button = container.querySelector("button");
+    fireEvent.click(button);
+    expect(count).toBe(-20);
+    expect(button.textContent).equals("-20");
+    // +-20
+  });
 });
